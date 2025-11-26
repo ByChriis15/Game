@@ -1,0 +1,656 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #111;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+/* ============================================
+   SCREEN MANAGEMENT
+   ============================================ */
+.screen {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    padding: 20px;
+    animation: fadeIn 0.5s ease;
+}
+
+.screen.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   CONTAINER & LAYOUT
+   ============================================ */
+.container {
+    max-width: 600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, #ff004c, #ff6b9d);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #aaa;
+}
+
+/* ============================================
+   CONFIG PANEL (HOME SCREEN)
+   ============================================ */
+.config-panel {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.input-group {
+    margin-bottom: 1.5rem;
+}
+
+.input-group label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #ff004c;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    color: #fff;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #ff004c;
+    box-shadow: 0 0 20px rgba(255, 0, 76, 0.3);
+}
+
+.input-group small {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.85rem;
+    color: #888;
+}
+
+/* Category Cards */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-top: 0.75rem;
+}
+
+.category-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+}
+
+.category-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 0, 76, 0.5);
+    transform: translateY(-3px);
+}
+
+.category-card.selected {
+    background: rgba(255, 0, 76, 0.2);
+    border-color: #ff004c;
+    box-shadow: 0 0 20px rgba(255, 0, 76, 0.4);
+}
+
+.category-card .category-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.category-card .category-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+    width: 100%;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1rem;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff004c, #c9004d);
+    color: #fff;
+    box-shadow: 0 10px 30px rgba(255, 0, 76, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 0, 76, 0.6);
+}
+
+
+.btn-secondary:hover {
+    background: rgba(255, 0, 76, 0.1);
+    transform: translateY(-3px);
+}
+
+/* ============================================
+   PRIVACY SCREEN
+   ============================================ */
+.privacy-content {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.privacy-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1.5rem;
+}
+
+.privacy-message {
+    font-size: 1.2rem;
+    color: #aaa;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+/* ============================================
+   WORD REVEAL SCREEN
+   ============================================ */
+.player-info {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.player-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ff004c;
+    margin-bottom: 0.5rem;
+}
+
+.instruction {
+    font-size: 1rem;
+    color: #aaa;
+}
+
+/* Slide to Reveal Overlay */
+.slide-overlay {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid #ff004c;
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.5s ease;
+}
+
+.slide-overlay.revealed {
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+}
+
+.slide-content {
+    text-align: center;
+}
+
+.slide-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    animation: slideHint 1.5s ease-in-out infinite;
+}
+
+@keyframes slideHint {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(20px);
+    }
+}
+
+.slide-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ff004c;
+    margin-bottom: 1rem;
+}
+
+.slide-arrow {
+    font-size: 1.2rem;
+    color: #ff6b9d;
+    letter-spacing: 2px;
+}
+
+/* Impostor Header */
+.impostor-header {
+    display: none;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(255, 0, 76, 0.3), rgba(201, 0, 77, 0.3));
+    border: 3px solid #ff004c;
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    animation: impostorPulse 2s ease-in-out infinite;
+}
+
+.impostor-header.visible {
+    display: block;
+}
+
+.impostor-header h2 {
+    font-size: 1.8rem;
+    color: #ff004c;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+@keyframes impostorPulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 30px rgba(255, 0, 76, 0.5);
+    }
+
+    50% {
+        box-shadow: 0 0 50px rgba(255, 0, 76, 0.8);
+    }
+}
+
+/* Word Card */
+.word-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid #ff004c;
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 0 40px rgba(255, 0, 76, 0.3);
+    animation: glow 2s ease-in-out infinite;
+}
+
+.word-card.impostor {
+    background: rgba(255, 0, 76, 0.1);
+    border: 3px solid #ff004c;
+    box-shadow: 0 0 50px rgba(255, 0, 76, 0.5);
+}
+
+@keyframes glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 40px rgba(255, 0, 76, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 60px rgba(255, 0, 76, 0.5);
+    }
+}
+
+.word-display {
+    text-align: center;
+}
+
+.word {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hint {
+    font-size: 1.1rem;
+    color: #ff6b9d;
+    font-style: italic;
+    display: none;
+}
+
+.hint.visible {
+    display: block;
+}
+
+/* ============================================
+   GAME SUMMARY SCREEN
+   ============================================ */
+.game-summary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.summary-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item .label {
+    font-size: 1.1rem;
+    color: #aaa;
+}
+
+.summary-item .value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.summary-item .value.impostor {
+    color: #ff004c;
+}
+
+.starter-card {
+    background: linear-gradient(135deg, rgba(255, 0, 76, 0.2), rgba(255, 107, 157, 0.2));
+    border: 2px solid #ff004c;
+    border-radius: 15px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.starter-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #aaa;
+}
+
+.starter-name {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ff004c;
+    text-transform: uppercase;
+}
+
+.instructions {
+    margin-bottom: 2rem;
+}
+
+.instructions h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #ff004c;
+}
+
+.instructions ol {
+    padding-left: 1.5rem;
+}
+
+.instructions li {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #ccc;
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   FINAL REVEAL SCREEN
+   ============================================ */
+.reveal-section {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.words-reveal {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.word-box {
+    padding: 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.word-box.real {
+    background: rgba(0, 255, 136, 0.1);
+    border: 2px solid #00ff88;
+}
+
+.word-box.impostor {
+    background: rgba(255, 0, 76, 0.1);
+    border: 2px solid #ff004c;
+}
+
+.word-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    opacity: 0.8;
+}
+
+.word-box.real .word-label {
+    color: #00ff88;
+}
+
+.word-box.impostor .word-label {
+    color: #ff004c;
+}
+
+.word-value {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.word-box.real .word-value {
+    color: #00ff88;
+}
+
+.word-box.impostor .word-value {
+    color: #ff004c;
+}
+
+.players-list {
+    margin-bottom: 2rem;
+}
+
+.players-list h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #ff004c;
+    text-align: center;
+}
+
+.player-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border-left: 4px solid transparent;
+}
+
+.player-item.civil {
+    border-left-color: #00ff88;
+}
+
+.player-item.impostor {
+    border-left-color: #ff004c;
+    background: rgba(255, 0, 76, 0.1);
+}
+
+.player-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.player-role {
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+}
+
+.player-item.civil .player-role {
+    color: #00ff88;
+    background: rgba(0, 255, 136, 0.2);
+}
+
+.player-item.impostor .player-role {
+    color: #ff004c;
+    background: rgba(255, 0, 76, 0.2);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .word {
+        font-size: 2rem;
+    }
+
+    .config-panel,
+    .game-summary,
+    .reveal-section {
+        padding: 1.5rem;
+    }
+
+    .starter-name {
+        font-size: 1.5rem;
+    }
+
+    .word-value {
+        font-size: 1.5rem;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .screen {
+        padding: 10px;
+    }
+
+    .title {
+        font-size: 1.75rem;
+    }
+
+    .word {
+        font-size: 1.75rem;
+    }
+
+    .btn {
+        font-size: 1rem;
+        padding: 0.875rem 1.5rem;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}

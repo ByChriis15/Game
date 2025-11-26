@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImpostorGame - ¿Quién es el Impostor?</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- PANTALLA INICIO -->
+    <section id="inicio" class="screen active">
+        <div class="container">
+            <h1 class="title">🎭 ImpostorGame</h1>
+            <p class="subtitle">¿Quién es el impostor?</p>
+
+            <div class="config-panel">
+                <div class="input-group">
+                    <label for="numJugadores">Número de Jugadores</label>
+                    <input type="number" id="numJugadores" min="3" max="20" value="5">
+                    <small>Mínimo 3, Máximo 20</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="numImpostores">Número de Impostores</label>
+                    <input type="number" id="numImpostores" min="1" max="3" value="1">
+                    <small>Entre 1 y 3</small>
+                </div>
+
+                <div class="input-group">
+                    <label>Categoría</label>
+                    <div id="categoriaGrid" class="category-grid">
+                        <!-- Populated by script.js -->
+                    </div>
+                    <input type="hidden" id="categoria" value="">
+                </div>
+
+                <button id="btnComenzar" class="btn btn-primary">Comenzar Juego</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANTALLA PRIVACIDAD -->
+    <section id="privacidad" class="screen">
+        <div class="container">
+            <div class="privacy-content">
+                <h2 class="privacy-title">🔒 Turno del Jugador <span id="numJugadorSiguiente"></span></h2>
+                <p class="privacy-message">Pasa el dispositivo al siguiente jugador sin revelar tu palabra</p>
+                <button id="btnEstoyListo" class="btn btn-primary">Estoy Listo - Ver mi Palabra</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANTALLA PALABRA -->
+    <section id="palabra" class="screen">
+        <div class="container">
+            <div class="player-info">
+                <h2 class="player-number">Jugador <span id="numJugadorActual"></span></h2>
+                <p class="instruction">Desliza para revelar tu rol</p>
+            </div>
+
+            <!-- Slide to Reveal Overlay -->
+            <div id="slideOverlay" class="slide-overlay">
+                <div class="slide-content">
+                    <div class="slide-icon">👉</div>
+                    <p class="slide-text">Desliza para revelar</p>
+                    <div class="slide-arrow">───────────────></div>
+                </div>
+            </div>
+
+            <!-- Impostor Header (hidden by default) -->
+            <div id="impostorHeader" class="impostor-header">
+                <h2>🎭 TÚ ERES EL IMPOSTOR 🎭</h2>
+            </div>
+
+            <div class="word-card" id="wordCard">
+                <div class="word-display">
+                    <h3 class="word" id="palabraMostrada"></h3>
+                    <p class="hint" id="pistaMostrada"></p>
+                </div>
+            </div>
+
+            <button id="btnListo" class="btn btn-primary" disabled>Listo, Siguiente</button>
+        </div>
+    </section>
+
+    <!-- PANTALLA JUEGO (RESUMEN) -->
+    <section id="juego" class="screen">
+        <div class="container">
+            <h1 class="title">🎮 ¡Que Comience el Juego!</h1>
+
+            <div class="game-summary">
+                <div class="summary-card">
+                    <div class="summary-item">
+                        <span class="label">Total Jugadores:</span>
+                        <span class="value" id="totalJugadores"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Impostores:</span>
+                        <span class="value impostor" id="totalImpostores"></span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Categoría:</span>
+                        <span class="value" id="categoriaJuego"></span>
+                    </div>
+                </div>
+
+                <div class="starter-card">
+                    <h3>Jugador que empieza el debate:</h3>
+                    <div class="starter-name" id="jugadorInicio"></div>
+                </div>
+
+                <div class="instructions">
+                    <h3>📋 Instrucciones:</h3>
+                    <ol>
+                        <li>Todos los jugadores describen su palabra por turnos</li>
+                        <li>Los civiles tienen la palabra real</li>
+                        <li>Los impostores tienen una palabra similar</li>
+                        <li>Debatan y voten quién es el impostor</li>
+                        <li>Al finalizar, presiona "Revelar" para ver los roles</li>
+                    </ol>
+                </div>
+
+                <button id="btnRevelar" class="btn btn-secondary">Revelar Resultados</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PANTALLA FINAL -->
+    <section id="final" class="screen">
+        <div class="container">
+            <h1 class="title">🎉 Resultados Finales</h1>
+
+            <div class="reveal-section">
+                <div class="words-reveal">
+                    <div class="word-box real">
+                        <span class="word-label">Palabra Real:</span>
+                        <span class="word-value" id="palabraRealFinal"></span>
+                    </div>
+                    <div class="word-box impostor">
+                        <span class="word-label">Palabra Impostor:</span>
+                        <span class="word-value" id="palabraImpostorFinal"></span>
+                    </div>
+                </div>
+
+                <div class="players-list">
+                    <h3>Roles de Jugadores:</h3>
+                    <div id="listaJugadores"></div>
+                </div>
+
+                <button id="btnNuevoJuego" class="btn btn-primary">Nuevo Juego</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
